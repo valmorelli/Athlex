@@ -1,7 +1,5 @@
-
-const API_URL =
-  import.meta.env.VITE_API_URL ??
-  "http://localhost:3000";
+const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:3000")
+  .replace(/[/]$/, "").replace(/[/]api$/, "");
 
 export type UsuarioAutenticado = {
   id: string;
@@ -90,4 +88,25 @@ export async function cerrarSesion(): Promise<void> {
   if (!response.ok) {
     throw new Error("No se pudo cerrar sesión");
   }
+}
+
+export type Entrenador = {
+  id: string;
+  club: { nombre: string };
+  usuario: { nombre: string; apellido: string };
+};
+
+export async function entrenadores(): Promise<Entrenador[]> {
+  const res = await fetch(API_URL + "/api/auth/entrenadores");
+  if (!res.ok) throw new Error();
+  return res.json();
+}
+
+export async function registrar(datos: FormData) {
+  const res = await fetch(API_URL + "/api/auth/register", { method: "POST", body: datos });
+  if (!res.ok) {
+    const error = await res.json();
+    return error.mensaje || "Revisá los datos del formulario.";
+  }
+  return null;
 }

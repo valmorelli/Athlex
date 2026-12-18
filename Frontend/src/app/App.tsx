@@ -1,3 +1,4 @@
+import { RegisterPage } from "../pages/RegisterPage";
 
 import {
   Route,
@@ -13,6 +14,7 @@ import { MyAccountPage } from "../pages/MyAccountPage";
 export function App() {
   return (
     <Routes>
+      <Route path="/registro" element={<RegisterPage />} />
       <Route
         path="/"
         element={<HomePage />}
