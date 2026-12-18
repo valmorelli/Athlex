@@ -110,3 +110,21 @@ export async function registrar(datos: FormData) {
   }
   return null;
 }
+
+export type Panel = {
+  nombre: string;
+  especialidad: string | null;
+  entrenador: string | null;
+  club: string | null;
+  lunes: string;
+  hoy: string;
+  dias: { fecha: string; contenidoGeneral: string; notaEntrenador: string | null }[];
+  registros: { fecha: string; estado: "COMPLETADO" | "NO_REALIZADO" | "SIN_REGISTRAR" }[];
+};
+
+export async function obtenerPanel(): Promise<Panel | 401 | 403> {
+  const response = await fetch(API_URL + "/api/auth/panel", { credentials: "include" });
+  if (response.status === 401 || response.status === 403) return response.status;
+  if (!response.ok) throw new Error("No se pudo cargar la semana");
+  return response.json();
+}

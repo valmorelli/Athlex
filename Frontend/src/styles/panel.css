@@ -1,0 +1,36 @@
+.ath-panel {
+  --mint: #47e0bc;
+  min-height: 100dvh;
+  padding: 24px clamp(14px, 5vw, 72px) 48px;
+  background: radial-gradient(ellipse at top right, #0a494d, transparent 54%), #061b30;
+  color: #f7fbff;
+  overflow-wrap: anywhere;
+}
+.ath-wrap { max-width: 980px; margin: auto; }
+.ath-panel header, .ath-range { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.ath-panel header { padding-bottom: 18px; border-bottom: 1px solid #ffffff24; }
+.ath-panel header b { font-style: italic; letter-spacing: .14em; font-size: 22px; }
+.ath-panel a { font-weight: 650; color: var(--mint); }
+.ath-panel a:hover { text-decoration: underline; }
+.ath-intro { margin: clamp(26px, 5vh, 58px) 0; }
+.ath-panel small { color: var(--mint); font-weight: 700; letter-spacing: .11em; text-transform: uppercase; font-size: 12px; }
+.ath-panel h1 { font-size: clamp(34px, 6vw, 60px); font-weight: 750; letter-spacing: -.045em; margin: 6px 0; }
+.ath-panel p, .ath-range span { color: #bed2e2; white-space: pre-line; }
+.ath-panel h2 { font-size: clamp(19px, 3vw, 25px); font-weight: 700; margin: 12px 0; }
+.ath-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: clamp(4px, 1vw, 12px); }
+.ath-days button {
+  background: #102f47; color: #c3d6e6; border: 1px solid #ffffff19; border-radius: 14px;
+  padding: 12px 0; font-size: 13px; text-transform: capitalize;
+}
+.ath-days strong { display: block; font-size: 21px; }
+.ath-days button:hover, .ath-days button[aria-current] { border-color: var(--mint); }
+.ath-days button[aria-pressed=true] { background: var(--mint); color: #062839; }
+.ath-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 16px; margin-top: 22px; }
+.ath-grid > * { border-radius: 20px; background: #102c45; border: 1px solid #ffffff16; padding: clamp(18px, 3vw, 30px); }
+.ath-grid aside { background: #0a3740; }
+.ath-panel blockquote { padding-left: 14px; border-left: 3px solid var(--mint); }
+@media (max-width: 660px) {
+  .ath-grid { grid-template-columns: 1fr; }
+  .ath-range span { font-size: 13px; }
+  .ath-days button { font-size: 11px; border-radius: 10px; }
+}

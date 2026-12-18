@@ -28,8 +28,8 @@ export function LoginPage() {
     setCargando(true);
 
     try {
-      await iniciarSesion(email, password);
-      navigate("/mi-cuenta", { replace: true });
+      const { usuario } = await iniciarSesion(email, password);
+      navigate(usuario.tipoParticipante === "INSTITUCIONAL" ? "/panel" : "/mi-cuenta", { replace: true });
     } catch (err) {
       setError(
         err instanceof Error

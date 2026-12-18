@@ -1,6 +1,6 @@
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import {
   obtenerSesion,
@@ -115,6 +115,10 @@ export function MyAccountPage() {
                   correctamente con Athlex.
                 </p>
               </div>
+
+              {usuario.tipoParticipante === "INSTITUCIONAL" && (
+                <Link to="/panel" style={{ color: "var(--auth-green)" }}>← Mi semana</Link>
+              )}
 
               <div className="auth-profile">
                 <div className="auth-profile-row">

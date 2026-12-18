@@ -1,3 +1,4 @@
+import { panelAtleta } from "../controllers/panel.controller.js";
 import { listarEntrenadores } from "../services/register.service.js";
 
 import { Router } from "express";
@@ -69,3 +70,7 @@ authRouter.get(
 
 // Cerrar sesión
 authRouter.post("/logout", logout);
+
+authRouter.get("/panel", autenticar, async (_req, res) => {
+  await panelAtleta(res);
+});
