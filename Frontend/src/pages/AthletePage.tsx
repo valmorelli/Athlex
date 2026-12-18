@@ -50,7 +50,7 @@ export function AthletePage() {
 
   return <main className="ath-panel">
     <div className="ath-wrap">
-      <header><b>ATHLEX</b><Navegacion/></header>
+      <header><Navegacion/><b>ATHLEX</b></header>
       <section className="ath-intro">
         <small>{panel.club ?? "Atletismo"}</small>
         <h1>¡Hola, {panel.nombre}!</h1>

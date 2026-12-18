@@ -83,7 +83,7 @@ export function Fuerza({ d, actualizar }: { d: Deporte; actualizar: Guardar }) {
   const previo = d.tests.find(t => t.ejercicioId === ejercicio && t.fechaTest.slice(0,10) === dia);
   return <section id="fuerza">
     <div className="pf-tools">
-      <h2>Fuerza · 1RM</h2>
+      <h2>Tests de fuerza</h2>
       <Editor titulo="Test de fuerza" boton="+ Registrar test" enviar={async f => {
         actualizar(await guardarPerfil("fuerza", { ejercicioId: ejercicio, fechaTest: dia, valor1RM: Number(f.get("kg")) }));
         seleccionar(""); cambiarDia(d.hoy);
@@ -93,12 +93,12 @@ export function Fuerza({ d, actualizar }: { d: Deporte; actualizar: Guardar }) {
           {d.ejercicios.map(e => <option key={e.id} value={e.id}>{e.nombre} · {e.categoria}</option>)}
         </select></label>
         <label>📅 Fecha del test<input type="date" required min="1900-01-01" max={d.hoy} value={dia} onChange={e => cambiarDia(e.target.value)}/></label>
-        <label>🏋️ Máximo para una repetición (kg)<input key={ejercicio + dia} required type="number" name="kg"
+        <label>🏋️ Peso máximo (kg)<input key={ejercicio + dia} required type="number" name="kg"
           min="0.01" max="9999" step="0.01" defaultValue={previo?.valor1RM}/></label>
         {previo && <p>Ya hay un test de este ejercicio en esa fecha. Al guardar se actualizará el valor.</p>}
       </Editor>
     </div>
-    <p>Tu 1RM es el peso máximo registrado para una repetición de cada ejercicio.</p>
+    <p>Cada porcentaje se calcula sobre el peso máximo del último test de ese ejercicio.</p>
     {!ultimos.length ? <p className="pf-empty">Registrá tu primer test para calcular cargas.</p> : <>
       {ultimos.map(e => {
         const tests = d.tests.filter(t => t.ejercicioId === e.id);

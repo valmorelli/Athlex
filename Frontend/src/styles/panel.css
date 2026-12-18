@@ -6,7 +6,7 @@
   color: #f7fbff;
   overflow-wrap: anywhere;
 }
-.ath-wrap { max-width: 980px; margin: auto; }
+.ath-wrap { width: 100%; margin: auto; }
 .ath-panel header, .ath-range { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 .ath-panel header { padding-bottom: 18px; border-bottom: 1px solid #ffffff24; }
 .ath-panel header b { font-style: italic; letter-spacing: .14em; font-size: 22px; }

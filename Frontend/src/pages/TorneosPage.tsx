@@ -18,7 +18,7 @@ export function TorneosPage() {
     return () => { activo = false; };
   }, [navegar]);
   return <main className="ath-panel"><div className="ath-wrap">
-    <header><b>ATHLEX</b><Navegacion externo={datos?.externo ?? true}/></header>
+    <header><Navegacion externo={datos?.externo ?? true}/><b>ATHLEX</b></header>
     <section className="ath-intro">
       <small>Calendario de competencias</small><h1>Torneos</h1>
       {error ? <p role="alert">No pudimos consultar los torneos.</p> : !datos ? <p>Cargando…</p>

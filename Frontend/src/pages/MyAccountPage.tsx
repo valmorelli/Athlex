@@ -3,7 +3,7 @@ import { Marcas, Fuerza } from "./Sports";
 import { Datos } from "./ProfileEditor";
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import {
   obtenerSesion,
@@ -20,6 +20,7 @@ import "../styles/profile.css";
 
 export function MyAccountPage() {
   const navigate = useNavigate();
+  const { hash } = useLocation();
 
   const [usuario, setUsuario] =
     useState<UsuarioAutenticado | null>(null);
@@ -86,6 +87,9 @@ export function MyAccountPage() {
     window.setTimeout(() => informar(""), 3500);
   }
   const deporte = usuario?.deporte;
+  useEffect(() => {
+    if (deporte && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, Boolean(deporte)]);
   const vinculo = deporte?.vinculo;
   const peso = deporte?.perfil?.peso;
 
@@ -96,15 +100,16 @@ export function MyAccountPage() {
         {error && <p role="alert">{error}</p>}
         {usuario && <>
           <header className="pf-head">
+            <Navegacion externo={!deporte} usuario={usuario}/>
             <button className="pf-exit" onClick={handleLogout} disabled={cerrando}>{cerrando ? "Saliendo…" : "Cerrar sesión"}</button>
             <div className="pf-person">
             {deporte?.perfil?.foto ? <img src={deporte.perfil.foto} alt="Foto de perfil"/> : <span className="pf-avatar" aria-hidden="true">{usuario.nombre[0]}{usuario.apellido[0]}</span>}
             <div><h1>{usuario.nombre} {usuario.apellido}</h1><span>{usuario.email}</span></div>
             </div>
-            <Navegacion externo={!deporte}/>
           </header>
           {deporte ? <>
             {mensaje && <p className="pf-feedback" role="status">{mensaje}</p>}
+            <div className="pf-overview">
             <section className="pf-hero">
               <small>{vinculo?.club.nombre ?? "Perfil deportivo"}</small>
               <h2>{especialidadVisible(deporte.perfil?.especialidadPrincipal)}</h2>
@@ -133,10 +138,26 @@ export function MyAccountPage() {
                 <span>{peso ? "Último valor registrado" : "Sin registrar"}</span>
               </section>
             </div>
+            </div>
+            <div className="pf-records">
             <Marcas d={deporte} actualizar={actualizar} tipo={tipo} setTipo={setTipo}
               nacimiento={Number(usuario.fechaNacimiento?.slice(0,4) ?? deporte.anio)}/>
             <Fuerza d={deporte} actualizar={actualizar}/>
-          </> : <p>Participante externo</p>}
+            </div>
+          </> : <div className="pf-guest">
+            <section className="pf-hero">
+              <small>Mi perfil · Athlex</small>
+              <h2>Participante externo</h2>
+              <p>{usuario.nombre} {usuario.apellido} · {usuario.email}</p>
+              {usuario.fechaNacimiento && <p>Fecha de nacimiento · {new Date(usuario.fechaNacimiento).toLocaleDateString("es-AR", {timeZone:"UTC"})}</p>}
+            </section>
+            <aside>
+              <small>COMPETENCIAS</small>
+              <h2>Torneos abiertos</h2>
+              <p>Consultá las próximas competencias y sus fechas. La semana de entrenamiento está disponible para atletas institucionales.</p>
+              <Link to="/torneos">Ver torneos →</Link>
+            </aside>
+          </div>}
         </>}
       </div>
     </main>
