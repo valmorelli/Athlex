@@ -166,3 +166,15 @@ export async function guardarPerfil(seccion: "datos" | "marcas" | "fuerza", dato
   if (!usuario) throw new Error("Volvé a iniciar sesión.");
   return usuario;
 }
+
+export type Calendario = {
+  externo: boolean;
+  torneos: { id: string; nombre: string; inicio: string; club: { nombre: string } }[];
+};
+
+export async function obtenerTorneos(): Promise<Calendario | null> {
+  const res = await fetch(API_URL + "/api/torneos", { credentials: "include" });
+  if (res.status === 401) return null;
+  if (!res.ok) throw new Error("No se pudieron consultar los torneos");
+  return res.json();
+}

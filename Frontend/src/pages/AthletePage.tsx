@@ -1,3 +1,4 @@
+import { Navegacion } from "../components/ui/Navegacion";
 import { especialidadVisible } from "../services/auth.service";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -49,7 +50,7 @@ export function AthletePage() {
 
   return <main className="ath-panel">
     <div className="ath-wrap">
-      <header><b>ATHLEX</b><Link to="/mi-cuenta">Mi perfil ↗</Link></header>
+      <header><b>ATHLEX</b><Navegacion/></header>
       <section className="ath-intro">
         <small>{panel.club ?? "Atletismo"}</small>
         <h1>¡Hola, {panel.nombre}!</h1>

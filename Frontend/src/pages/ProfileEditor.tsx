@@ -1,3 +1,4 @@
+import { Especialidad } from "../components/ui/Especialidad";
 import { useRef, useState, type FormEvent, type ReactNode } from "react";
 import { especialidadVisible, guardarPerfil, type UsuarioAutenticado } from "../services/auth.service";
 
@@ -80,13 +81,25 @@ function Foto({ inicial, procesar }: { inicial: string | null; procesar: (v: boo
   </div>;
 }
 
+function Correo({ actual }: { actual: string }) {
+  const [correo, cambiar] = useState(actual);
+  return <>
+    <label>Correo electrónico<input required type="email" name="email" value={correo}
+      onChange={e => cambiar(e.target.value)}/></label>
+    {correo.trim().toLowerCase() !== actual.toLowerCase() &&
+      <label>Confirmá el cambio de correo con tu contraseña actual
+        <input required type="password" name="password" autoComplete="current-password"/>
+      </label>}
+  </>;
+}
+
 export function Datos({ usuario, actualizar }: { usuario: UsuarioAutenticado; actualizar: Guardar }) {
   const d = usuario.deporte!;
   const [ocupado, procesar] = useState(false);
   return <Editor titulo="Datos personales" boton="Editar perfil" ocupado={ocupado}
     enviar={async form => {
       actualizar(await guardarPerfil("datos", {
-        nombre: form.get("nombre"), apellido: form.get("apellido"), email: form.get("email"), password: form.get("password"),
+        nombre: form.get("nombre"), apellido: form.get("apellido"), email: form.get("email"), password: form.get("password") || undefined,
         fechaNacimiento: form.get("fechaNacimiento"), especialidadPrincipal: form.get("especialidadPrincipal"), foto: form.get("foto") || null,
         peso: form.get("peso") ? Number(form.get("peso")) : null,
       }));
@@ -96,13 +109,11 @@ export function Datos({ usuario, actualizar }: { usuario: UsuarioAutenticado; ac
       <label>Nombre<input required name="nombre" minLength={2} maxLength={80} defaultValue={usuario.nombre}/></label>
       <label>Apellido<input required name="apellido" minLength={2} maxLength={80} defaultValue={usuario.apellido}/></label>
     </div>
-    <label>Correo electrónico<input required type="email" name="email" defaultValue={usuario.email}/></label>
-    <label>Contraseña actual (solo para cambiar el correo)<input type="password" name="password" autoComplete="current-password"/></label>
-    <label>Fecha de nacimiento<input required type="date" name="fechaNacimiento" min="1900-01-01" max={d.hoy} defaultValue={usuario.fechaNacimiento?.slice(0,10)}/></label>
+    <Correo actual={usuario.email}/>
+    <label>📅 Fecha de nacimiento<input required type="date" name="fechaNacimiento" min="1900-01-01" max={d.hoy} defaultValue={usuario.fechaNacimiento?.slice(0,10)}/></label>
     <div className="pf-pair">
-      <label>Especialidad<input name="especialidadPrincipal" maxLength={100} placeholder="Vallas"
-        defaultValue={d.perfil?.especialidadPrincipal ? especialidadVisible(d.perfil.especialidadPrincipal) : ""}/></label>
-      <label>Peso (kg)<input type="number" name="peso" min="0.01" step="0.01" max="9999" defaultValue={d.perfil?.peso ?? ""}/></label>
+      <label>Especialidad<Especialidad inicial={d.perfil?.especialidadPrincipal ? especialidadVisible(d.perfil.especialidadPrincipal) : ""}/></label>
+      <label>⚖️ Peso (kg)<input type="number" name="peso" min="0.01" step="0.01" max="9999" defaultValue={d.perfil?.peso ?? ""}/></label>
     </div>
   </Editor>;
 }

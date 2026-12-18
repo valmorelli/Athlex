@@ -1,8 +1,9 @@
+import { Navegacion } from "../components/ui/Navegacion";
 import { Marcas, Fuerza } from "./Sports";
 import { Datos } from "./ProfileEditor";
 
 import { useEffect, useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 import {
   obtenerSesion,
@@ -94,10 +95,13 @@ export function MyAccountPage() {
         {cargando && <p role="status">Cargando tu perfil…</p>}
         {error && <p role="alert">{error}</p>}
         {usuario && <>
-          <header>
+          <header className="pf-head">
+            <button className="pf-exit" onClick={handleLogout} disabled={cerrando}>{cerrando ? "Saliendo…" : "Cerrar sesión"}</button>
+            <div className="pf-person">
             {deporte?.perfil?.foto ? <img src={deporte.perfil.foto} alt="Foto de perfil"/> : <span className="pf-avatar" aria-hidden="true">{usuario.nombre[0]}{usuario.apellido[0]}</span>}
             <div><h1>{usuario.nombre} {usuario.apellido}</h1><span>{usuario.email}</span></div>
-            <button onClick={handleLogout} disabled={cerrando}>{cerrando ? "Saliendo…" : "Cerrar sesión"}</button>
+            </div>
+            <Navegacion externo={!deporte}/>
           </header>
           {deporte ? <>
             {mensaje && <p className="pf-feedback" role="status">{mensaje}</p>}
@@ -110,10 +114,9 @@ export function MyAccountPage() {
                 <Datos usuario={usuario} actualizar={actualizar}/>
               </div>
             </section>
-            <nav aria-label="Accesos deportivos">
-              <Link to="/panel">← Mi semana</Link>
-              <a href="#marcas" onClick={() => setTipo("PB")}>Mis PB</a>
-              <a href="#marcas" onClick={() => setTipo("SB")}>Mis SB</a>
+            <nav className="pf-shortcuts" aria-label="Accesos deportivos">
+              <a href="#marcas" onClick={() => setTipo("PB")}>PBs</a>
+              <a href="#marcas" onClick={() => setTipo("SB")}>SBs</a>
               <a href="#fuerza">Fuerza</a>
             </nav>
             <div className="pf-stats">

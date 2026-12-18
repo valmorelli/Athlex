@@ -1,3 +1,4 @@
+import { Especialidad } from "../components/ui/Especialidad";
 import { useEffect, useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { AuthBackground } from "../components/ui/AuthBackground";
@@ -89,7 +90,7 @@ export function RegisterPage() {
                   </select>
                 </label> : <p role="status">{estado === "cargando" ? "Buscando entrenadores…" : estado === "error" ? "No se pudo cargar la lista." : "Todavía no hay entrenadores habilitados. Consultá con tu club."}</p>}
                 <button type="button" disabled={estado === "cargando"} onClick={() => setIntento(i => i + 1)}>Actualizar lista</button>
-                <label>Especialidad (opcional)<input name="especialidadPrincipal" maxLength={100} placeholder="Ej. Vallas" /></label>
+                <label>Especialidad (opcional)<Especialidad /></label>
               </>}
               <label>Apto médico · PDF, JPG o PNG de hasta 5 MB
                 <input type="file" name="aptoMedico" accept="application/pdf,image/jpeg,image/png" required />
