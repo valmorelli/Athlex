@@ -62,11 +62,12 @@ function Foto({ inicial, procesar }: { inicial: string | null; procesar: (v: boo
   const [foto, cambiar] = useState(inicial);
   const [error, aviso] = useState("");
   const [cargando, esperar] = useState(false);
+  const selector = useRef<HTMLInputElement>(null);
   return <div className="pf-photo">
     {foto && <img src={foto} alt="Vista previa" />}
     <input type="hidden" name="foto" value={foto ?? ""} />
-    <label>Foto · JPG, PNG o WebP hasta 5 MB
-      <input type="file" accept="image/jpeg,image/png,image/webp" disabled={cargando} onChange={async e => {
+    <div className="pf-photo-actions">
+      <input hidden ref={selector} type="file" accept="image/jpeg,image/png,image/webp" disabled={cargando} onChange={async e => {
         const archivo = e.target.files?.[0];
         e.target.value = "";
         if (!archivo) return;
@@ -75,8 +76,13 @@ function Foto({ inicial, procesar }: { inicial: string | null; procesar: (v: boo
         catch { aviso("Elegí una imagen válida de hasta 5 MB."); }
         finally { procesar(false); esperar(false); }
       }}/>
-    </label>
-    {foto && <button type="button" disabled={cargando} onClick={() => cambiar(null)}>Quitar foto</button>}
+      <button type="button" disabled={cargando} onClick={() => selector.current?.click()}>
+        {cargando ? "Procesando…" : "Elegir foto"}
+      </button>
+      {foto && <button className="pf-remove" type="button" disabled={cargando}
+        onClick={() => { cambiar(null); aviso(""); }}>Quitar foto</button>}
+      <small>JPG, PNG o WebP · Hasta 5 MB</small>
+    </div>
     {error && <p role="alert">{error}</p>}
   </div>;
 }

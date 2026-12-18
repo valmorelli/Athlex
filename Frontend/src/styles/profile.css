@@ -49,7 +49,7 @@
   margin: auto; border-radius: 24px; width: min(500px,94vw); max-height: 90dvh; padding: 24px;
 }
 .ax-profile dialog::backdrop { background: #03121edb; backdrop-filter: blur(5px); }
-.ax-profile form, .pf-photo { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+.ax-profile form { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
 .ax-profile label { display: grid; gap: 5px; font-size: 14px; color: #cee2f2; min-width: 0; }
 .ax-profile input,.ax-profile select {
   color-scheme: dark; background: #071f32; color: white; border: 1px solid #35586d;
@@ -61,6 +61,11 @@
 .ax-profile dialog footer button:last-child,.pf-tools > button { background: var(--mint); color: #062839; font-weight: 700; }
 .pf-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
 .ax-profile img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.pf-photo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pf-photo-actions { display: flex; flex: 1 1 110px; gap: 6px 10px; align-items: center; flex-wrap: wrap; }
+.pf-photo-actions small, .pf-photo > p { flex-basis: 100%; font-size: 12px; color: #b5cbdc; }
+.ax-profile .pf-photo-actions .pf-remove { background: transparent; color: #ff9797; font-size: 13px; padding: 6px 4px; }
+.ax-profile .pf-photo-actions .pf-remove:hover { outline: none; text-decoration: underline; color: #ffb6b6; }
 .ax-profile .pf-photo img { width: 80px; height: 80px; }
 .ax-profile [role=alert] { color: #ffbcad; }
 .ax-profile [role=status] { color: var(--mint); margin-bottom: 12px; }
