@@ -1,6 +1,10 @@
+import { Equipo } from "./Equipo";
+import { Navegacion } from "../components/ui/Navegacion";
+import { Marcas, Fuerza } from "./Sports";
+import { Datos } from "./ProfileEditor";
 
 import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 
 import {
   obtenerSesion,
@@ -11,12 +15,13 @@ import type {
   UsuarioAutenticado,
 } from "../services/auth.service";
 
-import { AuthBackground } from "../components/ui/AuthBackground";
+import { especialidadVisible } from "../services/auth.service";
 
-import "../styles/auth.css";
+import "../styles/profile.css";
 
 export function MyAccountPage() {
   const navigate = useNavigate();
+  const { hash } = useLocation();
 
   const [usuario, setUsuario] =
     useState<UsuarioAutenticado | null>(null);
@@ -75,101 +80,87 @@ export function MyAccountPage() {
     }
   }
 
+  const [tipo, setTipo] = useState<"PB" | "SB">("PB");
+  const [mensaje, informar] = useState("");
+  function actualizar(nuevo: UsuarioAutenticado) {
+    setUsuario(nuevo);
+    informar("Cambios guardados");
+    window.setTimeout(() => informar(""), 3500);
+  }
+  const deporte = usuario?.deporte;
+  useEffect(() => {
+    if (deporte && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [hash, Boolean(deporte)]);
+  const vinculo = deporte?.vinculo;
+  const peso = deporte?.perfil?.peso;
+
   return (
-    <main className="auth-page auth-page--account">
-      <AuthBackground />
-
-      <div className="auth-content">
-        <header className="auth-brand">
-          <div className="auth-logo">
-            <span>A</span>
-          </div>
-
-          <h2>ATHLEX</h2>
-          <p>ENTRENAMIENTO Y COMPETICIÓN</p>
-        </header>
-
-        <section className="auth-main">
-          {cargando ? (
-            <div className="auth-heading">
-              <h1>Verificando sesión...</h1>
-              <p>
-                Estamos comprobando tus datos.
-              </p>
+    <main className="ax-profile">
+      <div className="pf-wrap">
+        {cargando && <p role="status">Cargando tu perfil…</p>}
+        {error && <p role="alert">{error}</p>}
+        {usuario && <>
+          <header className="pf-head">
+            <Navegacion externo={!deporte} usuario={usuario}/>
+            <button className="pf-exit" onClick={handleLogout} disabled={cerrando}>{cerrando ? "Saliendo…" : "Cerrar sesión"}</button>
+            <div className="pf-person">
+            {deporte?.perfil?.foto ? <img src={deporte.perfil.foto} alt="Foto de perfil"/> : <span className="pf-avatar" aria-hidden="true">{usuario.nombre[0]}{usuario.apellido[0]}</span>}
+            <div><h1>{usuario.nombre} {usuario.apellido}</h1><span>{usuario.email}</span></div>
             </div>
-          ) : usuario ? (
-            <>
-              <div className="auth-heading">
-                <span className="auth-eyebrow">
-                  SESIÓN ACTIVA
-                </span>
-
-                <h1>
-                  ¡Hola, {usuario.nombre}!
-                </h1>
-
-                <div className="auth-title-line" />
-
-                <p>
-                  Tu cuenta está conectada
-                  correctamente con Athlex.
-                </p>
+          </header>
+          {deporte ? <>
+            {mensaje && <p className="pf-feedback" role="status">{mensaje}</p>}
+            <div className="pf-overview">
+            <section className="pf-hero">
+              <small>{vinculo?.club.nombre ?? "Perfil deportivo"}</small>
+              <h2>{especialidadVisible(deporte.perfil?.especialidadPrincipal)}</h2>
+              <p>{vinculo ? "Entrená con " + vinculo.entrenador.nombre + " " + vinculo.entrenador.apellido : "Sin entrenador asignado"}</p>
+              <Equipo d={deporte} actualizar={actualizar}/>
+              <div className="pf-tools">
+                <b>{deporte.categoria ?? "Categoría sin definir"} · {deporte.anio}</b>
+                <Datos usuario={usuario} actualizar={actualizar}/>
               </div>
-
-              <div className="auth-profile">
-                <div className="auth-profile-row">
-                  <span>Nombre completo</span>
-                  <strong>
-                    {usuario.nombre}{" "}
-                    {usuario.apellido}
-                  </strong>
-                </div>
-
-                <div className="auth-profile-row">
-                  <span>Correo electrónico</span>
-                  <strong>{usuario.email}</strong>
-                </div>
-
-                <div className="auth-profile-row">
-                  <span>Tipo de participante</span>
-                  <strong>
-                    {usuario.tipoParticipante ===
-                    "INSTITUCIONAL"
-                      ? "Institucional"
-                      : "Externo"}
-                  </strong>
-                </div>
-              </div>
-
-              <button
-                className="auth-submit"
-                onClick={() => void handleLogout()}
-                disabled={cerrando}
-              >
-                {cerrando
-                  ? "Cerrando sesión..."
-                  : "Cerrar sesión"}
-              </button>
-            </>
-          ) : (
-            <div className="auth-heading">
-              <h1>No se pudo cargar tu cuenta</h1>
-              <p>
-                No pudimos recuperar tus datos.
-              </p>
+            </section>
+            <nav className="pf-shortcuts" aria-label="Accesos deportivos">
+              <a href="#marcas" onClick={() => setTipo("PB")}>PBs</a>
+              <a href="#marcas" onClick={() => setTipo("SB")}>SBs</a>
+              <a href="#fuerza">Fuerza</a>
+            </nav>
+            <div className="pf-stats">
+              <section>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18M9 15l2 2 4-4"/></svg>
+                <small>Asistencias · {deporte.anio}</small>
+                <strong>{deporte.asistencias}</strong>
+                <span>{deporte.asistencias === 1 ? "Entrenamiento completado" : "Entrenamientos completados"}</span>
+              </section>
+              <section>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M6 9q6-6 12 0l-3 4H9zM12 13l2-4"/></svg>
+                <small>Peso corporal</small>
+                <strong>{peso ? Number(peso).toLocaleString("es-AR") + " kg" : "—"}</strong>
+                <span>{peso ? "Último valor registrado" : "Sin registrar"}</span>
+              </section>
             </div>
-          )}
-
-          {error && (
-            <div className="auth-error" role="alert">
-              {error}
             </div>
-          )}
-        </section>
-
-        <footer className="auth-bottom-note">
-          ATHLEX · ENTRENAMIENTO Y COMPETICIÓN
-        </footer>
+            <div className="pf-records">
+            <Marcas d={deporte} actualizar={actualizar} tipo={tipo} setTipo={setTipo}
+              nacimiento={Number(usuario.fechaNacimiento?.slice(0,4) ?? deporte.anio)}/>
+            <Fuerza d={deporte} actualizar={actualizar}/>
+            </div>
+          </> : <div className="pf-guest">
+            <section className="pf-hero">
+              <small>Mi perfil · Athlex</small>
+              <h2>Participante externo</h2>
+              <p>{usuario.nombre} {usuario.apellido} · {usuario.email}</p>
+              {usuario.fechaNacimiento && <p>Fecha de nacimiento · {new Date(usuario.fechaNacimiento).toLocaleDateString("es-AR", {timeZone:"UTC"})}</p>}
+            </section>
+            <aside>
+              <small>COMPETENCIAS</small>
+              <h2>Torneos abiertos</h2>
+              <p>Consultá las próximas competencias y sus fechas. La semana de entrenamiento está disponible para atletas institucionales.</p>
+              <Link to="/torneos">Ver torneos →</Link>
+            </aside>
+          </div>}
+        </>}
       </div>
     </main>
   );

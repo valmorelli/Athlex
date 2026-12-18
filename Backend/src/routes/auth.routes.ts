@@ -1,3 +1,5 @@
+import { panelAtleta } from "../controllers/panel.controller.js";
+import { listarEntrenadores } from "../services/register.service.js";
 
 import { Router } from "express";
 import multer from "multer";
@@ -27,6 +29,10 @@ const recibirApto = multer({
     fields: 10,
   },
 }).single("aptoMedico");
+
+authRouter.get("/entrenadores", async (_req, res) => {
+  res.json(await listarEntrenadores());
+});
 
 // Registro de atletas
 authRouter.post("/register", (req, res, next) => {
@@ -64,3 +70,7 @@ authRouter.get(
 
 // Cerrar sesión
 authRouter.post("/logout", logout);
+
+authRouter.get("/panel", autenticar, async (_req, res) => {
+  await panelAtleta(res);
+});

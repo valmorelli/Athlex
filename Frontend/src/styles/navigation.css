@@ -1,0 +1,59 @@
+.site-menu { flex: none; }
+.site-menu .site-toggle { display: grid; place-items: center; width: 44px; height: 44px; color: #ecfafb; border-radius: 14px; border: 1px solid #ffffff26; background: #163950; padding: 0; }
+.site-menu svg,.ath-drawer svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body:has(.ath-drawer[open]) { overflow: hidden; }
+.ath-drawer { position: fixed; inset: 0; margin: 0; padding: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; background: transparent; border: 0; overflow: hidden; color: #11293d; }
+.ath-drawer::backdrop { background: #00122291; backdrop-filter: blur(3px); }
+.drawer-sheet { display: flex; flex-direction: column; height: 100%; width: min(390px,94vw); overflow-y: auto; background: #fff; border-radius: 0 22px 22px 0; box-shadow: 8px 0 40px #00182933; }
+@media (prefers-reduced-motion: no-preference) {
+  .ath-drawer::backdrop { opacity: 0; transition: opacity 240ms ease; }
+  .ath-drawer.visible::backdrop { opacity: 1; }
+  @starting-style { .ath-drawer.visible::backdrop { opacity: 0; } }
+}
+.drawer-user { display: flex; align-items: center; gap: 10px; background: #50e4be; padding: max(36px,env(safe-area-inset-top)) 14px 24px; }
+.drawer-user strong { flex: 1; overflow-wrap: anywhere; }
+.drawer-user b,.drawer-user img { display: grid; place-items: center; background: #10344b; color: #fff; width: 40px; height: 40px; object-fit: cover; border-radius: 50%; }
+.drawer-user button { border: none; background: transparent; font-size: 13px; color: inherit; padding: 5px 2px; }
+.drawer-user button:last-child { font-size: 26px; }
+.ath-drawer nav { padding: 12px; }
+.ath-drawer a { display: flex; align-items: center; gap: 20px; font-weight: 600; padding: 18px 14px; border-radius: 12px; color: #10293f; }
+.ath-drawer a:hover,.ath-drawer a.active { background: #def9f2; color: #005849; }
+.drawer-more { border-top: 1px solid #d6e3e9; padding: 12px; }
+.drawer-more a { justify-content: space-between; }
+.drawer-more span { font-size: 22px; }
+.ath-dock { display: none; }
+.ax-profile .pf-head { display: grid; grid-template-columns: auto 1fr; gap: 4px 16px; border-bottom: 1px solid #ffffff24; padding-bottom: 18px; }
+.pf-head .site-menu { grid-column: 1; grid-row: 1 / 3; }
+.ax-profile .pf-head .pf-exit {
+  justify-self: end; grid-column: 2; padding: 4px 0;
+  background: transparent; border: 0; border-radius: 0; box-shadow: none;
+  color: #ff8989; font-size: 12px;
+}
+.ax-profile .pf-head .pf-exit:hover { text-decoration: underline; }
+.ax-profile .pf-head .pf-exit:hover:not(:focus-visible) { outline: none; }
+.pf-head .pf-person { display: flex; gap: 12px; align-items: center; justify-self: end; grid-column: 2; min-width: 0; }
+.pf-head .pf-person div { min-width: 0; }
+@media (max-width: 700px) and (pointer: coarse), (max-width: 950px) and (max-height: 500px) and (pointer: coarse) {
+  .site-menu .ath-dock {
+    display: flex; position: fixed; inset: auto 0 0; z-index: 10; width: 100%; padding: 2px 8px calc(2px + env(safe-area-inset-bottom));
+    border-top: 1px solid #ffffff21; background: #082035fa;
+  }
+  .site-menu .ath-dock a { display: flex; flex: 1; align-items: center; justify-content: center; gap: 7px; height: 44px; font-size: 12px; font-weight: 600; color: #becfdf; }
+  .site-menu .ath-dock a.active { color: #50e4be; }
+  .ath-dock svg { width: 17px; height: 17px; }
+  body main.ax-profile, body main.ath-panel { padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+  main.ax-profile .pf-feedback { bottom: calc(54px + env(safe-area-inset-bottom)); z-index: 12; }
+}
+
+.drawer-sheet > * { flex-shrink: 0; }
+.drawer-footer {
+  margin-top: auto;
+  border-top: 1px solid #d6e3e9;
+  padding: 12px 12px calc(12px + env(safe-area-inset-bottom));
+}
+.drawer-footer button {
+  display: flex; align-items: center; gap: 20px; width: 100%;
+  padding: 16px 14px; border: 0; border-radius: 12px;
+  background: transparent; color: #bd2436; font-weight: 600;
+}
+.drawer-footer button:hover, .drawer-footer button:focus-visible { background: #fff0f1; }

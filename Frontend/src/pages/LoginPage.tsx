@@ -1,7 +1,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { iniciarSesion } from "../services/auth.service";
 import { AuthBackground } from "../components/ui/AuthBackground";
@@ -28,8 +28,8 @@ export function LoginPage() {
     setCargando(true);
 
     try {
-      await iniciarSesion(email, password);
-      navigate("/mi-cuenta", { replace: true });
+      const { usuario } = await iniciarSesion(email, password);
+      navigate(usuario.tipoParticipante === "INSTITUCIONAL" ? "/panel" : "/mi-cuenta", { replace: true });
     } catch (err) {
       setError(
         err instanceof Error
@@ -216,9 +216,7 @@ export function LoginPage() {
 
           <p className="auth-footer">
             ¿No tenés cuenta?{" "}
-            <span>
-              Próximamente: registro de atletas
-            </span>
+            <Link style={{ color: "var(--auth-green)" }} to="/registro">Crear cuenta</Link>
           </p>
         </section>
 

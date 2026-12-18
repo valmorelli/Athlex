@@ -1,0 +1,130 @@
+.ax-profile {
+  --mint: #50e4be;
+  min-height: 100dvh;
+  padding: clamp(20px,4vw,40px) 16px;
+  background: linear-gradient(160deg,#051525,#09253c);
+  color: #f5faff;
+  overflow-wrap: anywhere;
+}
+
+.ax-profile header,.pf-tabs,.pf-row,.ax-profile .pf-shortcuts { display: flex; align-items: center; gap: 12px; }
+.ax-profile header { margin-bottom: 24px; }
+.ax-profile .pf-person > div { flex: 1; }
+.ax-profile h1,.ax-profile h2 { font-weight: 750; margin: 0; font-size: clamp(18px,3vw,23px); }
+.ax-profile span,.ax-profile p { color: #b5cbdc; font-size: 14px; margin: 4px 0 0; }
+.ax-profile .pf-avatar {
+  background: #184759; color: var(--mint); display: grid; place-items: center;
+  width: 48px; aspect-ratio: 1; border-radius: 50%; margin: 0; font-size: 18px; font-weight: 750;
+}
+.ax-profile button { background: #19364e; color: white; border: none; border-radius: 24px; padding: 10px 14px; font-size: 14px; }
+.ax-profile button:hover { outline: 1px solid var(--mint); }
+.pf-hero,.pf-stats section { background: #122f49; border: 1px solid #ffffff12; border-radius: 22px; padding: clamp(16px,4vw,26px); }
+.pf-hero { background: radial-gradient(circle at 93% 140%,transparent 32%,#57edbf24 32.3%,transparent 33%,transparent 36%,#57edbf22 36.3%,transparent 37%,transparent 40%,#57edbf20 40.3%,transparent 41%),linear-gradient(115deg,#143451,#09504f); }
+.pf-hero small { color: var(--mint); text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+.pf-hero h2 { font-size: clamp(32px,5vw,44px); margin: 6px 0; }
+.ax-profile .pf-shortcuts { margin: 12px 0; background: var(--mint); border-radius: 16px; padding: 15px 0; gap: 0; }
+.ax-profile .pf-shortcuts a { text-align: center; flex: 1; color: #062839; font-weight: 700; font-size: clamp(13px,2vw,16px); }
+.ax-profile .pf-shortcuts a + a { border-left: 1px solid #06283945; }
+.ax-profile .pf-shortcuts a:hover { text-decoration: underline; }
+.pf-stats { display: grid; grid-template-columns: repeat(2,1fr); gap: 12px; }
+.pf-stats section { display: flex; flex-direction: column; align-items: start; }
+.pf-stats svg { width: 27px; stroke: var(--mint); stroke-width: 1.7; stroke-linecap: round; fill: none; margin-bottom: 12px; }
+.pf-stats strong { font-size: 30px; }
+.pf-tabs { margin-top: 26px; gap: 6px; }
+.pf-tabs h2 { flex: 1; }
+.pf-tabs button[aria-pressed=true] { background: var(--mint); color: #062839; font-weight: 700; }
+.pf-row,.ax-profile .pf-empty { padding: 18px 0; border-bottom: 1px solid #ffffff26; justify-content: space-between; }
+.pf-row span { display: block; }
+.pf-row strong { color: var(--mint); white-space: nowrap; }
+@media(max-width:480px) {
+  .ax-profile header { gap: 8px; }
+  .ax-profile header button { padding: 9px; font-size: 12px; }
+  .ax-profile span { font-size: 12px; }
+  .ax-profile .pf-avatar { width: 36px; font-size: 14px; }
+  .pf-stats section { padding: 14px; }
+}
+
+.ax-profile dialog {
+  color-scheme: dark; color: white; background: #102b42; border: 1px solid #33576a;
+  margin: auto; border-radius: 24px; width: min(500px,94vw); max-height: 90dvh; padding: 24px;
+}
+.ax-profile dialog::backdrop { background: #03121edb; backdrop-filter: blur(5px); }
+.ax-profile form { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+.ax-profile label { display: grid; gap: 5px; font-size: 14px; color: #cee2f2; min-width: 0; }
+.ax-profile input,.ax-profile select {
+  color-scheme: dark; background: #071f32; color: white; border: 1px solid #35586d;
+  border-radius: 12px; font-size: 16px; padding: 10px; min-width: 0; width: 100%;
+}
+.ax-profile :focus-visible { outline: 2px solid var(--mint); }
+.ax-profile dialog footer,.pf-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ax-profile dialog footer { position: sticky; bottom: -24px; background: #102b42; padding: 12px 0; }
+.ax-profile dialog footer button:last-child,.pf-tools > button { background: var(--mint); color: #062839; font-weight: 700; }
+.pf-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.ax-profile img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.pf-photo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.pf-photo-actions { display: flex; flex: 1 1 110px; gap: 6px 10px; align-items: center; flex-wrap: wrap; }
+.pf-photo > p { flex-basis: 100%; font-size: 12px; color: #b5cbdc; }
+.ax-profile .pf-photo-actions .pf-remove { background: transparent; color: #ff9797; font-size: 13px; padding: 6px 4px; }
+.ax-profile .pf-photo-actions .pf-remove:hover { outline: none; text-decoration: underline; color: #ffb6b6; }
+.ax-profile .pf-photo img { width: 80px; height: 80px; }
+.ax-profile [role=alert] { color: #ffbcad; }
+.ax-profile [role=status] { color: var(--mint); margin-bottom: 12px; }
+.pf-tools { margin-top: 14px; }
+.pf-tools b { color: #d2e9f6; }
+.ax-profile button:disabled { opacity: .6; }
+@media (max-width:400px) { .pf-pair { grid-template-columns: 1fr; } }
+
+.pf-fields { display: grid; gap: 12px; }
+.pf-row > div { flex: 1; min-width: 0; }
+#fuerza { padding-top: 16px; }
+.ax-profile details { padding: 14px 0; border-bottom: 1px solid #ffffff25; }
+.ax-profile .pf-row span { font-size: 13px; }
+@media(max-width: 430px) {
+  .ax-profile .pf-shortcuts a { font-size: 12px; }
+  .pf-row { gap: 6px; }
+}
+
+.ax-profile .pf-feedback { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: #052638; border: 1px solid var(--mint); border-radius: 20px; padding: 10px 18px; z-index: 5; white-space: nowrap; pointer-events: none; }
+
+.pf-tools.pf-season { justify-content: flex-start; gap: 14px; align-items: end; }
+.pf-season > label { width: 108px; }
+.pf-lift { display: grid; grid-template-columns: 1fr 98px 90px; align-items: start; gap: 12px; padding: 16px 0; border-bottom: 1px solid #ffffff26; }
+.pf-lift details { border: none; padding: 8px 0; }
+.pf-lift label { display: flex; align-items: center; }
+.pf-lift output { text-align: right; color: var(--mint); padding-top: 9px; font-weight: 700; }
+@media(max-width: 540px) {
+  .pf-lift { grid-template-columns: 1fr 92px; gap: 0 8px; }
+  .pf-lift output { grid-column: 2; }
+}
+
+main.ax-profile { padding: clamp(16px,2vw,32px) clamp(16px,4vw,80px) 48px; }
+.pf-wrap { width: 100%; }
+.pf-overview,.pf-records,.pf-guest { display: grid; grid-template-columns: minmax(0,1fr); gap: clamp(14px,1.6vw,28px); }
+.pf-records { margin-top: clamp(14px,1.6vw,28px); }
+.pf-records > section,.pf-guest > aside { background: #102c45; border: 1px solid #ffffff16; border-radius: 22px; padding: clamp(16px,2vw,32px); min-width: 0; }
+.pf-records #fuerza { padding-top: clamp(16px,2vw,32px); }
+.pf-records .pf-tabs, .pf-records #fuerza > .pf-tools { margin-top: 0; }
+.pf-overview .pf-hero { display:flex; flex-direction:column; justify-content:center; }
+.pf-overview .pf-stats section { justify-content:center; }
+.pf-overview .pf-shortcuts { margin: 0; }
+.pf-guest .pf-hero { display: grid; align-content: center; gap: 10px; }
+.pf-guest aside a { display: inline-block; padding: 11px 18px; border-radius: 30px; background: var(--mint); color: #062839; font-weight: 700; margin-top: 24px; }
+.pf-guest aside p { margin-top: 12px; }
+.pf-guest aside h2 { margin-top: 8px; }
+@media(min-width: 940px) {
+  .pf-overview,.pf-records,.pf-guest { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .pf-overview .pf-shortcuts { grid-column: 1/-1; grid-row: 2; }
+  .pf-overview .pf-stats { gap: clamp(14px,1.6vw,28px); }
+  .pf-stats strong { font-size: clamp(32px,3vw,54px); }
+  .pf-guest { min-height: 290px; }
+  .pf-guest aside { display: flex; flex-direction: column; justify-content: center; align-items: start; }
+}
+@media(max-width: 700px) { main.ax-profile { padding-top: 10px; } }
+
+.ax-profile dialog[aria-label="Datos personales"] h2 { text-align: center; }
+
+.pf-team > button { margin-top: 10px; border: 1px solid #74cdbd77; padding: 7px 14px; }
+.pf-coaches { display: grid; gap: 8px; min-width: 0; }
+.pf-coaches legend { font-size: 16px; font-weight: 650; }
+.ax-profile .pf-coaches label { display: flex; align-items: center; gap: 10px; padding: 12px; background: #071f32; border-radius: 12px; cursor: pointer; }
+.ax-profile .pf-coaches input { width: 18px; height: 18px; accent-color: var(--mint); }

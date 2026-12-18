@@ -12,6 +12,32 @@ import {
   validarAptoMedico,
 } from "./medical-file.service.js";
 
+// La membresía identifica tanto al entrenador como al club elegido.
+export function disponibles() {
+  return {
+    estado: "ACTIVA",
+    desde: { lte: new Date() },
+    hasta: null,
+    club: { estado: "ACTIVO" },
+    usuario: {
+      estadoCuenta: "ACTIVA" as const,
+      perfilEntrenador: { estadoValidacion: "VALIDADO" },
+    },
+  };
+}
+
+export function listarEntrenadores() {
+  return prisma.membresiaClub.findMany({
+    where: disponibles(),
+    select: {
+      id: true,
+      club: { select: { nombre: true } },
+      usuario: { select: { nombre: true, apellido: true } },
+    },
+    orderBy: [{ club: { nombre: "asc" } }, { usuario: { apellido: "asc" } }],
+  });
+}
+
 export async function registrarAtleta(
   datos: RegisterInput,
   archivo: Express.Multer.File
@@ -44,54 +70,77 @@ export async function registrarAtleta(
 
   try {
     // 5. Crear registros relacionados en PostgreSQL.
-    const usuario = await prisma.usuario.create({
-      data: {
-        nombre: datos.nombre,
-        apellido: datos.apellido,
-        email: datos.email,
-        hashClave,
+    return await prisma.$transaction(async tx => {
+      if (datos.tipoParticipante === "INSTITUCIONAL" && !datos.membresiaEntrenadorId) {
+        throw new Error("ENTRENADOR_INVALIDO");
+      }
+      const membresia = datos.tipoParticipante === "INSTITUCIONAL"
+        ? await tx.membresiaClub.findFirst({
+            where: { ...disponibles(), id: datos.membresiaEntrenadorId! },
+            select: { clubId: true, usuarioId: true },
+          })
+        : null;
+      if (datos.tipoParticipante === "INSTITUCIONAL" && !membresia) {
+        throw new Error("ENTRENADOR_INVALIDO");
+      }
 
-        fechaNacimiento: new Date(
-          `${datos.fechaNacimiento}T00:00:00.000Z`
-        ),
+      return tx.usuario.create({
+        data: {
+          nombre: datos.nombre,
+          apellido: datos.apellido,
+          email: datos.email,
+          hashClave,
 
-        tipoParticipante: datos.tipoParticipante,
+          fechaNacimiento: new Date(
+            `${datos.fechaNacimiento}T00:00:00.000Z`
+          ),
 
-        perfilAtleta: {
-          create: {
-            especialidadPrincipal:
-              datos.especialidadPrincipal || null,
-          },
-        },
+          tipoParticipante: datos.tipoParticipante,
 
-        documentos: {
-          create: {
-            tipo: "APTO_MEDICO",
-            archivo: {
+          ...(membresia && {
+            membresiasClub: { create: { clubId: membresia.clubId } },
+            comoAtleta: {
               create: {
-                claveAlmacenamiento:
-                  archivoGuardado.claveAlmacenamiento,
-                mimeType:
-                  archivoGuardado.mimeType,
-                tamanoBytes:
-                  archivoGuardado.tamanoBytes,
+                tipo: "PRINCIPAL" as const,
+                clubId: membresia.clubId,
+                entrenadorId: membresia.usuarioId,
+              },
+            },
+          }),
+          perfilAtleta: {
+            create: {
+              especialidadPrincipal:
+                datos.especialidadPrincipal || null,
+            },
+          },
+
+          documentos: {
+            create: {
+              tipo: "APTO_MEDICO",
+              archivo: {
+                create: {
+                  claveAlmacenamiento:
+                    archivoGuardado.claveAlmacenamiento,
+                  mimeType:
+                    archivoGuardado.mimeType,
+                  tamanoBytes:
+                    archivoGuardado.tamanoBytes,
+                },
               },
             },
           },
         },
-      },
 
-      select: {
-        id: true,
-        nombre: true,
-        apellido: true,
-        email: true,
-        tipoParticipante: true,
-        estadoCuenta: true,
-      },
+        select: {
+          id: true,
+          nombre: true,
+          apellido: true,
+          email: true,
+          tipoParticipante: true,
+          estadoCuenta: true,
+        },
+      });
     });
-
-    return usuario;
   } catch (error) {
     // Si falló PostgreSQL, intentamos borrar el
     // archivo para no dejar documentos huérfanos.

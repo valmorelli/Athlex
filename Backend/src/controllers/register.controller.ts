@@ -38,6 +38,11 @@ export async function register(
       usuario,
     });
   } catch (error) {
+    if (error instanceof Error && error.message === "ENTRENADOR_INVALIDO") {
+      res.status(400).json({ mensaje: "El entrenador ya no está disponible. Actualizá la lista." });
+      return;
+    }
+
     if (error instanceof ZodError) {
       res.status(400).json({
         mensaje: "Datos de registro inválidos",
