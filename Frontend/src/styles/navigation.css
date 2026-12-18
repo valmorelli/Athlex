@@ -5,9 +5,10 @@ body:has(.ath-drawer[open]) { overflow: hidden; }
 .ath-drawer { position: fixed; inset: 0; margin: 0; padding: 0; width: 100%; height: 100dvh; max-width: none; max-height: none; background: transparent; border: 0; overflow: hidden; color: #11293d; }
 .ath-drawer::backdrop { background: #00122291; backdrop-filter: blur(3px); }
 .drawer-sheet { height: 100%; width: min(390px,94vw); overflow-y: auto; background: #fff; border-radius: 0 22px 22px 0; box-shadow: 8px 0 40px #00182933; }
-@media(prefers-reduced-motion:no-preference) {
-  .ath-drawer[open] .drawer-sheet { animation: drawer-in .3s cubic-bezier(.18,.8,.25,1); }
-  @keyframes drawer-in { from { transform: translateX(100vw); } to { transform: translateX(0); } }
+@media (prefers-reduced-motion: no-preference) {
+  .ath-drawer::backdrop { opacity: 0; transition: opacity 240ms ease; }
+  .ath-drawer.visible::backdrop { opacity: 1; }
+  @starting-style { .ath-drawer.visible::backdrop { opacity: 0; } }
 }
 .drawer-user { display: flex; align-items: center; gap: 10px; background: #50e4be; padding: max(36px,env(safe-area-inset-top)) 14px 24px; }
 .drawer-user strong { flex: 1; overflow-wrap: anywhere; }
