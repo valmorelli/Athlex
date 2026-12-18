@@ -43,3 +43,43 @@
   .ax-profile .pf-avatar { width: 36px; font-size: 14px; }
   .pf-stats section { padding: 14px; }
 }
+
+.ax-profile dialog {
+  color-scheme: dark; color: white; background: #102b42; border: 1px solid #33576a;
+  margin: auto; border-radius: 24px; width: min(500px,94vw); max-height: 90dvh; padding: 24px;
+}
+.ax-profile dialog::backdrop { background: #03121edb; backdrop-filter: blur(5px); }
+.ax-profile form, .pf-photo { display: grid; gap: 14px; grid-template-columns: minmax(0,1fr); }
+.ax-profile label { display: grid; gap: 5px; font-size: 14px; color: #cee2f2; min-width: 0; }
+.ax-profile input,.ax-profile select {
+  color-scheme: dark; background: #071f32; color: white; border: 1px solid #35586d;
+  border-radius: 12px; font-size: 16px; padding: 10px; min-width: 0; width: 100%;
+}
+.ax-profile :focus-visible { outline: 2px solid var(--mint); }
+.ax-profile dialog footer,.pf-tools { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.ax-profile dialog footer { position: sticky; bottom: -24px; background: #102b42; padding: 12px 0; }
+.ax-profile dialog footer button:last-child,.pf-tools > button { background: var(--mint); color: #062839; font-weight: 700; }
+.pf-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; }
+.ax-profile img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
+.ax-profile .pf-photo img { width: 80px; height: 80px; }
+.ax-profile [role=alert] { color: #ffbcad; }
+.ax-profile [role=status] { color: var(--mint); margin-bottom: 12px; }
+.pf-tools { margin-top: 14px; }
+.pf-tools b { color: #d2e9f6; }
+.ax-profile button:disabled { opacity: .6; }
+@media (max-width:400px) { .pf-pair { grid-template-columns: 1fr; } }
+
+.pf-fields { display: grid; gap: 12px; }
+.pf-row > div { flex: 1; min-width: 0; }
+#fuerza { padding-top: 16px; }
+.pf-percent { margin: 16px 0; grid-template-columns: 1fr 90px; align-items: center; }
+.ax-profile details { padding: 14px 0; border-bottom: 1px solid #ffffff25; }
+.ax-profile summary strong { color: var(--mint); margin-left: 12px; display: inline-block; }
+.ax-profile .pf-row span { font-size: 13px; }
+@media(max-width: 430px) {
+  .ax-profile nav a:first-child { flex: 1.45; }
+  .ax-profile nav a { font-size: 12px; }
+  .pf-row { gap: 6px; }
+}
+
+.ax-profile .pf-feedback { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); background: #052638; border: 1px solid var(--mint); border-radius: 20px; padding: 10px 18px; z-index: 5; white-space: nowrap; pointer-events: none; }

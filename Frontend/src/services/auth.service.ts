@@ -7,12 +7,19 @@ export function especialidadVisible(valor?: string | null) {
 }
 
 export type UsuarioAutenticado = {
+  fechaNacimiento?: string;
   deporte?: {
-    perfil: { peso: string | null; especialidadPrincipal: string | null } | null;
+    hoy: string;
+    categoria: string | null;
+    disciplinas: { id: string; nombre: string; unidadPredeterminada: string }[];
+    ejercicios: { id: string; nombre: string; categoria: string }[];
+    tests: { ejercicioId: string; fechaTest: string; valor1RM: string }[];
+    perfil: { foto: string | null; peso: string | null; especialidadPrincipal: string | null } | null;
     anio: number;
     asistencias: number;
     vinculo: { club: { nombre: string }; entrenador: { nombre: string; apellido: string } } | null;
     marcas: {
+      disciplinaId: string; temporadaAnio: number | null; evento: string | null; viento: string | null;
       tipoMarca: "PB" | "SB"; disciplina: { nombre: string };
       unidad: string; valor: string; fechaMarca: string | null;
     }[];
@@ -142,4 +149,20 @@ export async function obtenerPanel(): Promise<Panel | 401 | 403> {
   if (response.status === 401 || response.status === 403) return response.status;
   if (!response.ok) throw new Error("No se pudo cargar la semana");
   return response.json();
+}
+
+export async function guardarPerfil(seccion: "datos" | "marcas" | "fuerza", datos: object) {
+  const respuesta = await fetch(API_URL + "/api/perfil/" + seccion, {
+    method: seccion === "datos" ? "PUT" : "POST",
+    credentials: "include", headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(datos),
+  });
+  if (respuesta.status === 401) throw new Error("Tu sesión venció. Volvé a ingresar.");
+  if (!respuesta.ok) {
+    const detalle = await respuesta.json().catch(() => null);
+    throw new Error(detalle?.mensaje ?? "No se pudo guardar. Revisá los datos.");
+  }
+  const usuario = await obtenerSesion();
+  if (!usuario) throw new Error("Volvé a iniciar sesión.");
+  return usuario;
 }

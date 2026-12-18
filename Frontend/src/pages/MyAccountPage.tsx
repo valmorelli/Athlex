@@ -1,3 +1,5 @@
+import { Marcas, Fuerza } from "./Sports";
+import { Datos } from "./ProfileEditor";
 
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -76,9 +78,14 @@ export function MyAccountPage() {
   }
 
   const [tipo, setTipo] = useState<"PB" | "SB">("PB");
+  const [mensaje, informar] = useState("");
+  function actualizar(nuevo: UsuarioAutenticado) {
+    setUsuario(nuevo);
+    informar("Cambios guardados");
+    window.setTimeout(() => informar(""), 3500);
+  }
   const deporte = usuario?.deporte;
   const vinculo = deporte?.vinculo;
-  const marcas = deporte?.marcas.filter(m => m.tipoMarca === tipo) ?? [];
   const peso = deporte?.perfil?.peso;
 
   return (
@@ -88,20 +95,26 @@ export function MyAccountPage() {
         {error && <p role="alert">{error}</p>}
         {usuario && <>
           <header>
-            <span className="pf-avatar" aria-hidden="true">{usuario.nombre[0]}{usuario.apellido[0]}</span>
+            {deporte?.perfil?.foto ? <img src={deporte.perfil.foto} alt="Foto de perfil"/> : <span className="pf-avatar" aria-hidden="true">{usuario.nombre[0]}{usuario.apellido[0]}</span>}
             <div><h1>{usuario.nombre} {usuario.apellido}</h1><span>{usuario.email}</span></div>
             <button onClick={handleLogout} disabled={cerrando}>{cerrando ? "Saliendo…" : "Cerrar sesión"}</button>
           </header>
           {deporte ? <>
+            {mensaje && <p className="pf-feedback" role="status">{mensaje}</p>}
             <section className="pf-hero">
               <small>{vinculo?.club.nombre ?? "Perfil deportivo"}</small>
               <h2>{especialidadVisible(deporte.perfil?.especialidadPrincipal)}</h2>
               <p>{vinculo ? "Entrená con " + vinculo.entrenador.nombre + " " + vinculo.entrenador.apellido : "Sin entrenador asignado"}</p>
+              <div className="pf-tools">
+                <b>{deporte.categoria ?? "Categoría sin definir"} · {deporte.anio}</b>
+                <Datos usuario={usuario} actualizar={actualizar}/>
+              </div>
             </section>
             <nav aria-label="Accesos deportivos">
               <Link to="/panel">← Mi semana</Link>
               <a href="#marcas" onClick={() => setTipo("PB")}>Mis PB</a>
               <a href="#marcas" onClick={() => setTipo("SB")}>Mis SB</a>
+              <a href="#fuerza">Fuerza</a>
             </nav>
             <div className="pf-stats">
               <section>
@@ -117,22 +130,9 @@ export function MyAccountPage() {
                 <span>{peso ? "Último valor registrado" : "Sin registrar"}</span>
               </section>
             </div>
-            <section id="marcas">
-              <div className="pf-tabs">
-                <h2>Mis marcas</h2>
-                {(["PB", "SB"] as const).map(t => <button key={t} aria-pressed={tipo === t} onClick={() => setTipo(t)}>{t}</button>)}
-              </div>
-              <p>{tipo === "PB" ? "Mejores marcas personales" : "Mejores marcas de la temporada " + deporte.anio}</p>
-              <div aria-live="polite">
-                {marcas.length === 0 && <p className="pf-empty">Todavía no registraste marcas {tipo === "PB" ? "personales" : "esta temporada"}.</p>}
-                {marcas.map(m => <div className="pf-row" key={m.disciplina.nombre}>
-                  <div>{m.disciplina.nombre}
-                    {m.fechaMarca && <span>{new Date(m.fechaMarca).toLocaleDateString("es-AR", { timeZone: "UTC" })}</span>}
-                  </div>
-                  <strong>{m.valor.replace(".", ",")} {m.unidad}</strong>
-                </div>)}
-              </div>
-            </section>
+            <Marcas d={deporte} actualizar={actualizar} tipo={tipo} setTipo={setTipo}
+              nacimiento={Number(usuario.fechaNacimiento?.slice(0,4) ?? deporte.anio)}/>
+            <Fuerza d={deporte} actualizar={actualizar}/>
           </> : <p>Participante externo</p>}
         </>}
       </div>
