@@ -80,7 +80,6 @@ export function Navegacion({ externo = false, usuario }: { externo?: boolean; us
           {cuenta?.deporte?.perfil?.foto ? <img src={cuenta.deporte.perfil.foto} alt=""/> :
             <b>{cuenta ? cuenta.nombre[0] + cuenta.apellido[0] : "A"}</b>}
           <strong>{cuenta ? cuenta.nombre + " " + cuenta.apellido : "Athlex"}</strong>
-          <button onClick={salir}>Cerrar sesión</button>
           <button aria-label="Cerrar menú" onClick={() => void cerrar()}>×</button>
         </div>
         {error && <p role="alert">{error}</p>}
@@ -89,6 +88,14 @@ export function Navegacion({ externo = false, usuario }: { externo?: boolean; us
           <Link to="/mi-cuenta#marcas" onClick={seguir}>Mis marcas <span>›</span></Link>
           <Link to="/mi-cuenta#fuerza" onClick={seguir}>Fuerza <span>›</span></Link>
         </div>}
+        <footer className="drawer-footer">
+          <button type="button" onClick={salir}>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M10 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h5M10 12h11m-5-5 5 5-5 5"/>
+            </svg>
+            Cerrar sesión
+          </button>
+        </footer>
       </div>
     </dialog>, document.body)}
     <nav className="ath-dock" aria-label="Accesos rápidos">{enlaces}</nav>
