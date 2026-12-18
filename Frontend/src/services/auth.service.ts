@@ -1,7 +1,22 @@
 const API_URL = (import.meta.env.VITE_API_URL ?? "http://localhost:3000")
   .replace(/[/]$/, "").replace(/[/]api$/, "");
 
+export function especialidadVisible(valor?: string | null) {
+  const nombre = valor?.trim();
+  return /^vallistas?$/i.test(nombre ?? "") ? "Vallas" : nombre || "Sin especialidad";
+}
+
 export type UsuarioAutenticado = {
+  deporte?: {
+    perfil: { peso: string | null; especialidadPrincipal: string | null } | null;
+    anio: number;
+    asistencias: number;
+    vinculo: { club: { nombre: string }; entrenador: { nombre: string; apellido: string } } | null;
+    marcas: {
+      tipoMarca: "PB" | "SB"; disciplina: { nombre: string };
+      unidad: string; valor: string; fechaMarca: string | null;
+    }[];
+  };
   id: string;
   email: string;
   nombre: string;

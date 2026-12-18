@@ -17,7 +17,7 @@
 .ath-panel h1 { font-size: clamp(34px, 6vw, 60px); font-weight: 750; letter-spacing: -.045em; margin: 6px 0; }
 .ath-panel p, .ath-range span { color: #bed2e2; white-space: pre-line; }
 .ath-panel h2 { font-size: clamp(19px, 3vw, 25px); font-weight: 700; margin: 12px 0; }
-.ath-days { display: grid; grid-template-columns: repeat(7,minmax(0,1fr)); gap: clamp(4px, 1vw, 12px); }
+.ath-days { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(4px, 1vw, 12px); }
 .ath-days button {
   background: #102f47; color: #c3d6e6; border: 1px solid #ffffff19; border-radius: 14px;
   padding: 12px 0; font-size: 13px; text-transform: capitalize;

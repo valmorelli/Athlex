@@ -1,3 +1,4 @@
+import { especialidadVisible } from "../services/auth.service";
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { obtenerPanel, type Panel } from "../services/auth.service";
@@ -34,12 +35,12 @@ export function AthletePage() {
   if (error) return <main className="ath-panel" role="alert">No se pudo cargar tu semana. <button onClick={() => location.reload()}>Reintentar</button></main>;
   if (!panel) return <main className="ath-panel" role="status">Cargando tu semana…</main>;
 
-  const semana = Array.from({ length: 7 }, (_, i) => {
+  const semana = Array.from({ length: 6 }, (_, i) => {
     const dia = new Date(panel.lunes);
     dia.setUTCDate(dia.getUTCDate() + i);
     return dia;
   });
-  const dia = semana.find(d => d.toISOString().startsWith(seleccion || panel.hoy)) ?? new Date(panel.hoy);
+  const dia = semana.find(d => d.toISOString().startsWith(seleccion || panel.hoy)) ?? semana[5];
   const clave = dia.toISOString().slice(0, 10);
   const plan = panel.dias.find(d => d.fecha.startsWith(clave));
   const registro = panel.registros.find(d => d.fecha.startsWith(clave));
@@ -48,13 +49,13 @@ export function AthletePage() {
 
   return <main className="ath-panel">
     <div className="ath-wrap">
-      <header><b>ATHLEX</b><Link to="/mi-cuenta">Mi cuenta ↗</Link></header>
+      <header><b>ATHLEX</b><Link to="/mi-cuenta">Mi perfil ↗</Link></header>
       <section className="ath-intro">
         <small>{panel.club ?? "Atletismo"}</small>
         <h1>¡Hola, {panel.nombre}!</h1>
-        <p>{panel.especialidad || "Sin especialidad"} · {panel.entrenador ? "Entrenador principal · " + panel.entrenador : "Sin entrenador asignado"}</p>
+        <p>{especialidadVisible(panel.especialidad)} · {panel.entrenador ?  "Entrená con " + panel.entrenador : "Sin entrenador asignado"}</p>
       </section>
-      <div className="ath-range"><h2>Mi semana</h2><span>{rango[0]} – {rango[6]}</span></div>
+      <div className="ath-range"><h2>Mi semana</h2><span>{rango[0]} – {rango[5]}</span></div>
       <div className="ath-days" role="group" aria-label="Día de entrenamiento">
         {semana.map(d => {
           const iso = d.toISOString().slice(0, 10);
@@ -79,7 +80,9 @@ export function AthletePage() {
           <small>Actividad semanal</small>
           <h2>{completos} {completos === 1 ? "día completado" : "días completados"}</h2>
           <p>{panel.dias.length} {panel.dias.length === 1 ? "día planificado" : "días planificados"}</p>
-          <Link to="/panel" onClick={() => elegir(panel.hoy)}>Volver a hoy →</Link>
+          {new Date(panel.hoy).getUTCDay() !== 0 && (
+            <Link to="/panel" onClick={() => elegir(panel.hoy)}>Volver a hoy →</Link>
+          )}
         </aside>
       </div>
     </div>

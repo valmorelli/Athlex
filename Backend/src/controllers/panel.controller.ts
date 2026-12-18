@@ -15,6 +15,8 @@ export function semanaLocal(ahora: Date) {
 export async function panelAtleta(res: Response) {
   const ahora = new Date();
   const { hoy, lunes, fin } = semanaLocal(ahora);
+  // El panel llega hasta el sábado inclusive.
+  fin.setUTCDate(fin.getUTCDate() - 1);
   const atletaId: string = res.locals.usuarioId;
   const atleta = await prisma.usuario.findFirst({
     where: {

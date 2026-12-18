@@ -44,7 +44,7 @@ try {
     await tx.usuario.create({
       data: {
         ...comunes, nombre: "Sofía", apellido: "Demo", email, hashClave,
-        perfilAtleta: { create: { especialidadPrincipal: "Vallistas" } },
+        perfilAtleta: { create: { especialidadPrincipal: "Vallas" } },
         comoAtleta: { create: { clubId, tipo: "PRINCIPAL", entrenadorId: entrenadores[0].id } },
       },
     });

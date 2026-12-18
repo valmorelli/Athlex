@@ -11,9 +11,9 @@ import type {
   UsuarioAutenticado,
 } from "../services/auth.service";
 
-import { AuthBackground } from "../components/ui/AuthBackground";
+import { especialidadVisible } from "../services/auth.service";
 
-import "../styles/auth.css";
+import "../styles/profile.css";
 
 export function MyAccountPage() {
   const navigate = useNavigate();
@@ -75,105 +75,66 @@ export function MyAccountPage() {
     }
   }
 
+  const [tipo, setTipo] = useState<"PB" | "SB">("PB");
+  const deporte = usuario?.deporte;
+  const vinculo = deporte?.vinculo;
+  const marcas = deporte?.marcas.filter(m => m.tipoMarca === tipo) ?? [];
+  const peso = deporte?.perfil?.peso;
+
   return (
-    <main className="auth-page auth-page--account">
-      <AuthBackground />
-
-      <div className="auth-content">
-        <header className="auth-brand">
-          <div className="auth-logo">
-            <span>A</span>
-          </div>
-
-          <h2>ATHLEX</h2>
-          <p>ENTRENAMIENTO Y COMPETICIÓN</p>
-        </header>
-
-        <section className="auth-main">
-          {cargando ? (
-            <div className="auth-heading">
-              <h1>Verificando sesión...</h1>
-              <p>
-                Estamos comprobando tus datos.
-              </p>
+    <main className="ax-profile">
+      <div className="pf-wrap">
+        {cargando && <p role="status">Cargando tu perfil…</p>}
+        {error && <p role="alert">{error}</p>}
+        {usuario && <>
+          <header>
+            <span className="pf-avatar" aria-hidden="true">{usuario.nombre[0]}{usuario.apellido[0]}</span>
+            <div><h1>{usuario.nombre} {usuario.apellido}</h1><span>{usuario.email}</span></div>
+            <button onClick={handleLogout} disabled={cerrando}>{cerrando ? "Saliendo…" : "Cerrar sesión"}</button>
+          </header>
+          {deporte ? <>
+            <section className="pf-hero">
+              <small>{vinculo?.club.nombre ?? "Perfil deportivo"}</small>
+              <h2>{especialidadVisible(deporte.perfil?.especialidadPrincipal)}</h2>
+              <p>{vinculo ? "Entrená con " + vinculo.entrenador.nombre + " " + vinculo.entrenador.apellido : "Sin entrenador asignado"}</p>
+            </section>
+            <nav aria-label="Accesos deportivos">
+              <Link to="/panel">← Mi semana</Link>
+              <a href="#marcas" onClick={() => setTipo("PB")}>Mis PB</a>
+              <a href="#marcas" onClick={() => setTipo("SB")}>Mis SB</a>
+            </nav>
+            <div className="pf-stats">
+              <section>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 2v6m10-6v6M3 10h18M9 15l2 2 4-4"/></svg>
+                <small>Asistencias · {deporte.anio}</small>
+                <strong>{deporte.asistencias}</strong>
+                <span>{deporte.asistencias === 1 ? "Entrenamiento completado" : "Entrenamientos completados"}</span>
+              </section>
+              <section>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M6 9q6-6 12 0l-3 4H9zM12 13l2-4"/></svg>
+                <small>Peso corporal</small>
+                <strong>{peso ? Number(peso).toLocaleString("es-AR") + " kg" : "—"}</strong>
+                <span>{peso ? "Último valor registrado" : "Sin registrar"}</span>
+              </section>
             </div>
-          ) : usuario ? (
-            <>
-              <div className="auth-heading">
-                <span className="auth-eyebrow">
-                  SESIÓN ACTIVA
-                </span>
-
-                <h1>
-                  ¡Hola, {usuario.nombre}!
-                </h1>
-
-                <div className="auth-title-line" />
-
-                <p>
-                  Tu cuenta está conectada
-                  correctamente con Athlex.
-                </p>
+            <section id="marcas">
+              <div className="pf-tabs">
+                <h2>Mis marcas</h2>
+                {(["PB", "SB"] as const).map(t => <button key={t} aria-pressed={tipo === t} onClick={() => setTipo(t)}>{t}</button>)}
               </div>
-
-              {usuario.tipoParticipante === "INSTITUCIONAL" && (
-                <Link to="/panel" style={{ color: "var(--auth-green)" }}>← Mi semana</Link>
-              )}
-
-              <div className="auth-profile">
-                <div className="auth-profile-row">
-                  <span>Nombre completo</span>
-                  <strong>
-                    {usuario.nombre}{" "}
-                    {usuario.apellido}
-                  </strong>
-                </div>
-
-                <div className="auth-profile-row">
-                  <span>Correo electrónico</span>
-                  <strong>{usuario.email}</strong>
-                </div>
-
-                <div className="auth-profile-row">
-                  <span>Tipo de participante</span>
-                  <strong>
-                    {usuario.tipoParticipante ===
-                    "INSTITUCIONAL"
-                      ? "Institucional"
-                      : "Externo"}
-                  </strong>
-                </div>
+              <p>{tipo === "PB" ? "Mejores marcas personales" : "Mejores marcas de la temporada " + deporte.anio}</p>
+              <div aria-live="polite">
+                {marcas.length === 0 && <p className="pf-empty">Todavía no registraste marcas {tipo === "PB" ? "personales" : "esta temporada"}.</p>}
+                {marcas.map(m => <div className="pf-row" key={m.disciplina.nombre}>
+                  <div>{m.disciplina.nombre}
+                    {m.fechaMarca && <span>{new Date(m.fechaMarca).toLocaleDateString("es-AR", { timeZone: "UTC" })}</span>}
+                  </div>
+                  <strong>{m.valor.replace(".", ",")} {m.unidad}</strong>
+                </div>)}
               </div>
-
-              <button
-                className="auth-submit"
-                onClick={() => void handleLogout()}
-                disabled={cerrando}
-              >
-                {cerrando
-                  ? "Cerrando sesión..."
-                  : "Cerrar sesión"}
-              </button>
-            </>
-          ) : (
-            <div className="auth-heading">
-              <h1>No se pudo cargar tu cuenta</h1>
-              <p>
-                No pudimos recuperar tus datos.
-              </p>
-            </div>
-          )}
-
-          {error && (
-            <div className="auth-error" role="alert">
-              {error}
-            </div>
-          )}
-        </section>
-
-        <footer className="auth-bottom-note">
-          ATHLEX · ENTRENAMIENTO Y COMPETICIÓN
-        </footer>
+            </section>
+          </> : <p>Participante externo</p>}
+        </>}
       </div>
     </main>
   );
