@@ -32,12 +32,18 @@ export const registerSchema = z.object({
     "EXTERNO",
   ]),
 
+  membresiaEntrenadorId: z.uuid().optional(),
   especialidadPrincipal: z
     .string()
     .trim()
     .max(100)
     .optional(),
-});
+}).refine(
+  datos => datos.tipoParticipante === "INSTITUCIONAL"
+    ? Boolean(datos.membresiaEntrenadorId)
+    : !datos.membresiaEntrenadorId,
+  { path: ["membresiaEntrenadorId"], message: "Revisá la selección de entrenador" }
+);
 
 export type RegisterInput = z.infer<
   typeof registerSchema
