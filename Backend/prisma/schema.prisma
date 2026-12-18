@@ -173,6 +173,7 @@ model MembresiaGrupo {
 model PerfilAtleta {
   usuarioId String @id @db.Uuid
   especialidadPrincipal String?
+  foto String? @db.Text
   peso Decimal? @db.Decimal(7,2)
   fichaDeportiva String?
   historialMedico String?
@@ -464,6 +465,7 @@ model MarcaDeportivaActual {
   valor Decimal @db.Decimal(12,3)
   unidad String
   viento Decimal? @db.Decimal(5,2)
+  evento String?
   fechaMarca DateTime? @db.Date
   atleta Usuario @relation(fields: [atletaId], references: [id])
   disciplina Disciplina @relation(fields: [disciplinaId], references: [id])

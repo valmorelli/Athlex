@@ -89,6 +89,7 @@ export async function obtenerMiUsuario(
         apellido: true,
         tipoParticipante: true,
         estadoCuenta: true,
+        fechaNacimiento: true,
       },
     });
 
@@ -108,17 +109,15 @@ export async function obtenerMiUsuario(
       timeZone: "America/Argentina/Buenos_Aires",
     }).format(new Date());
     const anio = Number(hoy.slice(0, 4));
-    const [perfil, marcas, asistencias, vinculo] = await Promise.all([
+    const [perfil, marcas, asistencias, vinculo, categorias, disciplinas, ejercicios, tests] = await Promise.all([
       prisma.perfilAtleta.findUnique({
         where: { usuarioId },
-        select: { peso: true, especialidadPrincipal: true },
+        select: { foto: true, peso: true, especialidadPrincipal: true },
       }),
       prisma.marcaDeportivaActual.findMany({
-        where: { atletaId: usuarioId, OR: [
-          { tipoMarca: "PB" }, { tipoMarca: "SB", temporadaAnio: anio },
-        ] },
+        where: { atletaId: usuarioId },
         select: {
-          tipoMarca: true, disciplina: { select: { nombre: true } },
+          tipoMarca: true, temporadaAnio: true, disciplinaId: true, evento: true, viento: true, disciplina: { select: { nombre: true } },
           valor: true, unidad: true, fechaMarca: true,
         },
         orderBy: { disciplina: { nombre: "asc" } },
@@ -136,8 +135,20 @@ export async function obtenerMiUsuario(
         select: { club: { select: { nombre: true } },
           entrenador: { select: { nombre: true, apellido: true } } },
       }),
+      prisma.categoria.findMany({ orderBy: { edadMin: "desc" } }),
+      prisma.disciplina.findMany({ select: { id: true, nombre: true, unidadPredeterminada: true }, orderBy: { nombre: "asc" } }),
+      prisma.ejercicio.findMany({ select: { id: true, nombre: true, categoria: true }, orderBy: { nombre: "asc" } }),
+      prisma.testFuerza.findMany({
+        where: { atletaId: usuarioId },
+        select: { ejercicioId: true, fechaTest: true, valor1RM: true },
+        orderBy: { fechaTest: "desc" },
+      }),
     ]);
+    const edad = anio - usuario.fechaNacimiento.getUTCFullYear();
+    const categoria = categorias.find(c => edad >= c.edadMin && (c.edadMax === null || edad <= c.edadMax));
+    res.set("Cache-Control", "no-store");
     res.json({ usuario: { ...usuario, deporte: {
+      hoy, categoria: categoria?.nombre ?? null, disciplinas, ejercicios, tests,
       perfil, marcas, asistencias, anio, vinculo,
     } } });
   } catch (error) {

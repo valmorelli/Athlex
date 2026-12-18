@@ -1,3 +1,4 @@
+import { perfilRouter } from "./routes/perfil.routes.js";
 
 import express from "express";
 import cors from "cors";
@@ -22,3 +23,5 @@ app.use(cookieParser());
 app.use("/api/health", healthRouter);
 app.use("/api/clubes", clubRouter);
 app.use("/api/auth", authRouter);
+
+app.use("/api/perfil", perfilRouter);

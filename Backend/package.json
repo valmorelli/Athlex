@@ -13,6 +13,7 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:studio": "prisma studio",
+    "test:perfil": "npm run build && node tests/perfil.integration.mjs",
     "test": "vitest run"
   },
   "dependencies": {
