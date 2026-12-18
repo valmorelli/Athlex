@@ -1,3 +1,4 @@
+import { equipoAtleta } from "../services/equipo.service.js";
 
 import type { Request, Response } from "express";
 import jwt from "jsonwebtoken";
@@ -109,7 +110,7 @@ export async function obtenerMiUsuario(
       timeZone: "America/Argentina/Buenos_Aires",
     }).format(new Date());
     const anio = Number(hoy.slice(0, 4));
-    const [perfil, marcas, asistencias, vinculo, categorias, disciplinas, ejercicios, tests] = await Promise.all([
+    const [perfil, marcas, asistencias, vinculo, categorias, disciplinas, ejercicios, tests, equipo] = await Promise.all([
       prisma.perfilAtleta.findUnique({
         where: { usuarioId },
         select: { foto: true, peso: true, especialidadPrincipal: true },
@@ -143,12 +144,13 @@ export async function obtenerMiUsuario(
         select: { ejercicioId: true, fechaTest: true, valor1RM: true },
         orderBy: { fechaTest: "desc" },
       }),
+      equipoAtleta(prisma, usuarioId),
     ]);
     const edad = anio - usuario.fechaNacimiento.getUTCFullYear();
     const categoria = categorias.find(c => edad >= c.edadMin && (c.edadMax === null || edad <= c.edadMax));
     res.set("Cache-Control", "no-store");
     res.json({ usuario: { ...usuario, deporte: {
-      hoy, categoria: categoria?.nombre ?? null, disciplinas, ejercicios, tests,
+      equipo: equipo.lista, hoy, categoria: categoria?.nombre ?? null, disciplinas, ejercicios, tests,
       perfil, marcas, asistencias, anio, vinculo,
     } } });
   } catch (error) {

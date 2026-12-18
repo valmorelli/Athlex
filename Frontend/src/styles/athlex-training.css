@@ -1,7 +1,7 @@
 /* Estilos encapsulados en .ax-app: no afectan otras pantallas. */
 .ax-app { --ax-bg:#071b2f; --ax-card:#102c43; --ax-card-hi:#153a4d; --ax-green:#348e72; --ax-blue:#2da8e0; --ax-ink:#f2f7fa; --ax-muted:#b0c2cc; min-height:100vh; background:radial-gradient(ellipse at top right,rgba(48,134,111,.23),transparent 45%),linear-gradient(180deg,#061827,#081d30); color:var(--ax-ink); padding:22px 16px 64px; }
 .ax-app * { box-sizing:border-box; }
-.ax-container { width:min(1240px,100%); margin:0 auto; display:grid; gap:26px; }
+.ax-container { width:100%; margin:0 auto; display:grid; gap:26px; }
 .ax-topbar { display:flex; align-items:center; justify-content:space-between; gap:16px; }
 .ax-brand { display:flex; align-items:center; gap:10px; font-weight:900; letter-spacing:.13em; }
 .ax-brand-mark { display:inline-grid; place-items:center; height:36px; width:36px; border-radius:12px; background:linear-gradient(135deg,#206a9a,#317f64); }
@@ -25,7 +25,7 @@
 .ax-day-navigator { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:12px; }
 .ax-icon-button { width:40px; height:40px; border:1px solid #3e6378; background:var(--ax-card-hi); border-radius:13px; color:white; font-size:1.5rem; cursor:pointer; }.ax-icon-button:disabled { opacity:.3; cursor:not-allowed; }
 .ax-only-mobile { display:none; }.ax-helper { margin:12px 0 0; }
-.ax-below { max-width:760px; }.ax-panel { border-radius:20px; border:1px solid #2c4c62; background:#102b42; padding:22px; }.ax-panel h3 { font-size:1rem; margin:0 0 10px; }
+.ax-below { width:100%; min-width:0; }.ax-panel { border-radius:20px; border:1px solid #2c4c62; background:#102b42; padding:22px; }.ax-panel h3 { font-size:1rem; margin:0 0 10px; }
 .ax-panel form { display:grid; gap:17px; }.ax-fieldset { border:0; padding:0; margin:0; min-width:0; }.ax-fieldset legend { font-size:.94rem; font-weight:750; margin-bottom:10px; }.ax-choice-row { display:flex; gap:10px; }
 .ax-choice { border:1px solid #3b6175; border-radius:12px; background:#19374c; color:#ecf5f8; padding:11px 15px; cursor:pointer; }.ax-choice--selected { border-color:#62b89b; background:#1a5e4c; }
 .ax-rpe-options { display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px; }.ax-rpe-option { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; gap:7px; padding:10px 5px; border:1px solid #3a5668; border-radius:13px; cursor:pointer; font-size:.76rem; background:#15374b; }

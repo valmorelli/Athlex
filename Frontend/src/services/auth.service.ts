@@ -9,6 +9,7 @@ export function especialidadVisible(valor?: string | null) {
 export type UsuarioAutenticado = {
   fechaNacimiento?: string;
   deporte?: {
+    equipo: { id: string; clubId: string; club: string; nombre: string; rol: "PRINCIPAL" | "SECUNDARIO" | null }[];
     hoy: string;
     categoria: string | null;
     disciplinas: { id: string; nombre: string; unidadPredeterminada: string }[];
@@ -151,7 +152,7 @@ export async function obtenerPanel(): Promise<Panel | 401 | 403> {
   return response.json();
 }
 
-export async function guardarPerfil(seccion: "datos" | "marcas" | "fuerza", datos: object) {
+export async function guardarPerfil(seccion: "entrenadores" | "datos" | "marcas" | "fuerza", datos: object) {
   const respuesta = await fetch(API_URL + "/api/perfil/" + seccion, {
     method: seccion === "datos" ? "PUT" : "POST",
     credentials: "include", headers: { "Content-Type": "application/json" },

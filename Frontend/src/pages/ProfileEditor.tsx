@@ -81,7 +81,6 @@ function Foto({ inicial, procesar }: { inicial: string | null; procesar: (v: boo
       </button>
       {foto && <button className="pf-remove" type="button" disabled={cargando}
         onClick={() => { cambiar(null); aviso(""); }}>Quitar foto</button>}
-      <small>JPG, PNG o WebP · Hasta 5 MB</small>
     </div>
     {error && <p role="alert">{error}</p>}
   </div>;

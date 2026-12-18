@@ -1,3 +1,4 @@
+import { Equipo } from "./Equipo";
 import { Navegacion } from "../components/ui/Navegacion";
 import { Marcas, Fuerza } from "./Sports";
 import { Datos } from "./ProfileEditor";
@@ -114,6 +115,7 @@ export function MyAccountPage() {
               <small>{vinculo?.club.nombre ?? "Perfil deportivo"}</small>
               <h2>{especialidadVisible(deporte.perfil?.especialidadPrincipal)}</h2>
               <p>{vinculo ? "Entrená con " + vinculo.entrenador.nombre + " " + vinculo.entrenador.apellido : "Sin entrenador asignado"}</p>
+              <Equipo d={deporte} actualizar={actualizar}/>
               <div className="pf-tools">
                 <b>{deporte.categoria ?? "Categoría sin definir"} · {deporte.anio}</b>
                 <Datos usuario={usuario} actualizar={actualizar}/>

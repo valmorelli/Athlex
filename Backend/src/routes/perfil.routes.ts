@@ -1,3 +1,4 @@
+import { asignarEquipo } from "../services/equipo.service.js";
 import { Router } from "express";
 import bcrypt from "bcryptjs";
 import { z } from "zod";
@@ -36,6 +37,14 @@ perfilRouter.use(autenticar, async (req, res, next) => {
   if (!usuario) return res.sendStatus(403);
   res.locals.atleta = usuario;
   next();
+});
+
+perfilRouter.post("/entrenadores", async (req, res) => {
+  const datos = z.object({ principal: z.uuid(), secundarios: z.array(z.uuid()) }).parse(req.body);
+  const ok = await prisma.$transaction(tx => asignarEquipo(tx, res.locals.usuarioId,
+    [datos.principal, ...datos.secundarios]), { isolationLevel: "Serializable" });
+  if (!ok) return res.status(400).json({ mensaje: "Revisá los entrenadores. Deben estar habilitados, ser distintos y pertenecer al mismo club." });
+  res.sendStatus(204);
 });
 
 perfilRouter.put("/datos", async (req, res) => {

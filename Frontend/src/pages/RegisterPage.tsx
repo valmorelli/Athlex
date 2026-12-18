@@ -8,7 +8,8 @@ import "../styles/register.css";
 
 export function RegisterPage() {
   const [paso, setPaso] = useState(1);
-  const [institucional, setInstitucional] = useState(true);
+  const [tipo, setTipo] = useState("");
+  const institucional = tipo === "INSTITUCIONAL";
   const [lista, setLista] = useState<Entrenador[]>([]);
   const [estado, setEstado] = useState("cargando");
   const [intento, setIntento] = useState(0);
@@ -61,12 +62,24 @@ export function RegisterPage() {
         <section className="auth-main">
           <div className="auth-heading" aria-live="polite">
             <span className="auth-eyebrow">ATHLEX {paso < 3 && " · PASO " + paso + " DE 2"}</span>
-            <h1>{paso === 1 ? "Creá tu cuenta" : paso === 2 ? "Tu participación" : "¡Cuenta creada!"}</h1>
+            <h1>{paso === 1 ? "Creá tu cuenta" : paso === 2 ? (institucional ? "Tu club y entrenador" : "Atleta externo") : "¡Cuenta creada!"}</h1>
             <div className="auth-title-line" />
             {paso === 3 && <p>Ya podés ingresar con tu correo y contraseña.</p>}
           </div>
           {paso < 3 && <form className="auth-form" onSubmit={enviar}>
             <fieldset hidden={paso !== 1}>
+              <div className="reg-types" role="radiogroup" aria-label="Tipo de atleta">
+                <label>
+                  <input type="radio" required name="tipoParticipante" value="INSTITUCIONAL"
+                    checked={institucional} onChange={e => setTipo(e.target.value)} />
+                  <span>Atleta de la institución<small>Entrenamientos y torneos</small></span>
+                </label>
+                <label>
+                  <input type="radio" required name="tipoParticipante" value="EXTERNO"
+                    checked={tipo === "EXTERNO"} onChange={e => setTipo(e.target.value)} />
+                  <span>Atleta externo<small>Perfil y torneos</small></span>
+                </label>
+              </div>
               <div className="names">
                 <label>Nombre<input name="nombre" autoComplete="given-name" minLength={2} maxLength={80} pattern=".*\S.*\S.*" required /></label>
                 <label>Apellido<input name="apellido" autoComplete="family-name" minLength={2} maxLength={80} pattern=".*\S.*\S.*" required /></label>
@@ -76,12 +89,6 @@ export function RegisterPage() {
               <label>Contraseña (8 a 64 caracteres)<input name="password" type="password" minLength={8} maxLength={64} autoComplete="new-password" required /></label>
             </fieldset>
             <fieldset hidden={paso !== 2} disabled={paso !== 2}>
-              <label>Tipo de participante
-                <select name="tipoParticipante" onChange={e => { setInstitucional(e.target.value === "INSTITUCIONAL"); setError(""); }}>
-                  <option value="INSTITUCIONAL">Atleta institucional</option>
-                  <option value="EXTERNO">Participante externo</option>
-                </select>
-              </label>
               {institucional && <>
                 {disponible ? <label>Entrenador principal y club
                   <select name="membresiaEntrenadorId" required defaultValue="">

@@ -38,3 +38,13 @@
   font-weight: 600;
 }
 .registration button:disabled { opacity: .6; cursor: default; }
+
+.reg-types { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.registration .reg-types label {
+  display:flex; align-items:center; gap:8px; padding:12px; border-radius:14px;
+  border:1px solid #35556a; color:white; cursor:pointer; font-weight:650;
+}
+.registration .reg-types input { width:16px; height:16px; flex:none; accent-color:var(--auth-green); margin:0; }
+.reg-types small { display:block; color:var(--auth-muted); font-weight:400; }
+.registration .reg-types label:has(:checked) { border-color:var(--auth-green); background:#104349; }
+@media(max-width:430px) { .reg-types { grid-template-columns:1fr; } }

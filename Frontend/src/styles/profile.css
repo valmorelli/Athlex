@@ -63,7 +63,7 @@
 .ax-profile img { width: 54px; height: 54px; border-radius: 50%; object-fit: cover; }
 .pf-photo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
 .pf-photo-actions { display: flex; flex: 1 1 110px; gap: 6px 10px; align-items: center; flex-wrap: wrap; }
-.pf-photo-actions small, .pf-photo > p { flex-basis: 100%; font-size: 12px; color: #b5cbdc; }
+.pf-photo > p { flex-basis: 100%; font-size: 12px; color: #b5cbdc; }
 .ax-profile .pf-photo-actions .pf-remove { background: transparent; color: #ff9797; font-size: 13px; padding: 6px 4px; }
 .ax-profile .pf-photo-actions .pf-remove:hover { outline: none; text-decoration: underline; color: #ffb6b6; }
 .ax-profile .pf-photo img { width: 80px; height: 80px; }
@@ -120,3 +120,11 @@ main.ax-profile { padding: clamp(16px,2vw,32px) clamp(16px,4vw,80px) 48px; }
   .pf-guest aside { display: flex; flex-direction: column; justify-content: center; align-items: start; }
 }
 @media(max-width: 700px) { main.ax-profile { padding-top: 10px; } }
+
+.ax-profile dialog[aria-label="Datos personales"] h2 { text-align: center; }
+
+.pf-team > button { margin-top: 10px; border: 1px solid #74cdbd77; padding: 7px 14px; }
+.pf-coaches { display: grid; gap: 8px; min-width: 0; }
+.pf-coaches legend { font-size: 16px; font-weight: 650; }
+.ax-profile .pf-coaches label { display: flex; align-items: center; gap: 10px; padding: 12px; background: #071f32; border-radius: 12px; cursor: pointer; }
+.ax-profile .pf-coaches input { width: 18px; height: 18px; accent-color: var(--mint); }

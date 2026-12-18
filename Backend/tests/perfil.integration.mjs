@@ -49,6 +49,24 @@ try {
  await api.post(base+'login').send({email:data.email,password:data.password}).expect(200);
  await api.get(base+'me').expect(200);
  const me=async()=> (await api.get(base+'me').expect(200)).body.usuario.deporte;
+ const equipoUrl='/api/perfil/entrenadores';
+ const extra=await prisma.usuario.create({data:{nombre:'Auxiliar',apellido:'Test',email:'auxiliar@example.test',fechaNacimiento:new Date('1990-01-01'),hashClave:'disabled',tipoParticipante:'INSTITUCIONAL',perfilEntrenador:{create:{estadoValidacion:'VALIDADO'}},membresiasClub:{create:[{club:{connect:{id:club.id}}},{club:{create:{nombre:'Otro club'}}}]}},include:{membresiasClub:true}});
+ const segundo=extra.membresiasClub.find(m=>m.clubId===club.id).id;
+ const fuera=extra.membresiasClub.find(m=>m.clubId!==club.id).id;
+ const elegir=(principal,secundarios)=>api.post(equipoUrl).send({principal,secundarios});
+ assert.equal((await me()).equipo.length,2);
+ await elegir(id,[id]).expect(400);
+ await elegir(id,[fuera]).expect(400);
+ await elegir(fuera,[]).expect(400);
+ await elegir(id,[segundo]).expect(204);
+ assert.equal((await me()).equipo.find(m=>m.id===segundo).rol,'SECUNDARIO');
+ await elegir(segundo,[id]).expect(204);
+ assert.equal((await api.get(base+'panel').expect(200)).body.entrenador,'Auxiliar Test');
+ await elegir(segundo,[]).expect(204);
+ await elegir(segundo,[]).expect(204);
+ assert.equal(await prisma.asignacionEntrenador.count({where:{atletaId:uid,hasta:null}}),1);
+ assert.equal(await prisma.asignacionEntrenador.count({where:{atletaId:uid,hasta:{not:null}}}),3);
+ console.log("OK equipo, cambio de principal, bajas, historial y aislamiento por club");
  const perfil=await me();
  const anio=perfil.anio;
  const personal={nombre:"Ana",apellido:"Nueva",email:data.email,fechaNacimiento:(anio-17)+"-01-01",especialidadPrincipal:"Vallas",peso:60.45,foto:null};
@@ -72,9 +90,10 @@ try {
  await api.get(base+'me').expect(401);
  const {membresiaEntrenadorId,...rest}=data;
  await register({...rest,email:'externo@example.test',tipoParticipante:'EXTERNO'}).expect(201);
- assert.equal(await prisma.asignacionEntrenador.count(),1);
+ assert.equal(await prisma.asignacionEntrenador.count({where:{hasta:null}}),1);
  assert.equal(await prisma.documentoMedico.count(),2);
  await api.post(base+'login').send({email:'externo@example.test',password:data.password}).expect(200);
+ await elegir(id,[]).expect(403);
  await api.put('/api/perfil/datos').send(personal).expect(403);
  console.log('OK alta, membresía, asignación, externo, aptos, duplicado y sesión');
 } finally {

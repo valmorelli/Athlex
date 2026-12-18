@@ -13,7 +13,7 @@ import {
 } from "./medical-file.service.js";
 
 // La membresía identifica tanto al entrenador como al club elegido.
-function disponibles() {
+export function disponibles() {
   return {
     estado: "ACTIVA",
     desde: { lte: new Date() },
